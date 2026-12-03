@@ -797,6 +797,8 @@
     .footer-bottom p { color: var(--muted); font-size: 0.8rem; font-style: italic; }
     .footer-bottom a { color: var(--muted); font-size: 0.8rem; font-style: italic; text-decoration: none; transition: color 0.2s; }
     .footer-bottom a:hover { color: var(--white); }
+    .service-more { display: inline-block; margin-top: 1rem; color: var(--accent-bright); font-size: 0.875rem; font-weight: 500; text-decoration: none; }
+    .service-more:hover { text-decoration: underline; }
 
     @media (prefers-reduced-motion: reduce) {
       .hero-glow, .hero-glow-2 { animation: none; }
@@ -869,6 +871,7 @@
       </div>
       <h3>Webdesign & Udvikling</h3>
       <p>Rene, hurtige, mobilvenlige hjemmesider bygget til at konvertere besøgende til kunder. Vi håndterer alt fra design til lancering.</p>
+      <a href="/webdesign" class="service-more">Læs mere →</a>
     </div>
     <div class="service-card card-gloss">
       <div class="service-icon">
@@ -878,6 +881,7 @@
       </div>
       <h3>Pålidelig Hosting</h3>
       <p>Stabile servere og oppetidsovervågning. Vi sørger for at din hjemmeside kører uden problemer.</p>
+      <a href="/hosting" class="service-more">Læs mere →</a>
     </div>
     <div class="service-card card-gloss">
       <div class="service-icon">
@@ -887,6 +891,7 @@
       </div>
       <h3>Vedligeholdelse & Support</h3>
       <p>Opdateringer, fejlrettelser, indholdsændringer og teknisk hjælp når du har brug for det. Ingen ventelistesystemer, ingen omveje.</p>
+      <a href="/hosting" class="service-more">Læs mere →</a>
     </div>
   </div>
 </section>
@@ -976,7 +981,6 @@
     <h2>Klar til at bygge noget?</h2>
     <p>Fortæl os om din virksomhed og hvad du har brug for. Vi vender tilbage inden for én arbejdsdag.</p>
 
-    <!-- TODO: set action to your server endpoint, e.g. action="/api/contact" -->
     <form class="contact-form" id="contactForm" action="/api/contact" method="POST" novalidate>
       <div class="form-group">
         <label for="contact-name">Navn</label>
@@ -996,7 +1000,7 @@
           id="contact-email"
           name="email"
           autocomplete="email"
-          placeholder="you@example.com…"
+          placeholder="dig@firma.dk"
           required
           spellcheck="false"
         />
@@ -1023,26 +1027,26 @@
 <!-- CITIES -->
 <section class="cities-section" id="omraade">
   <div class="section-label">Serviceområde</div>
-  <h2>Vi dækker hele Sydsjælland</h2>
+  <h2>Vi dækker hele Sjælland, Lolland-Falster og Møn</h2>
   <p class="section-sub">Vi hjælper virksomheder i hele området.</p>
   <div class="cities-grid">
-    <a href="#contact" class="city-chip">Næstved</a>
-  <a href="#contact" class="city-chip">Vordingborg</a>
-  <a href="#contact" class="city-chip">Køge</a>
+    <a href="/hjemmeside-naestved" class="city-chip">Næstved</a>
+  <a href="/hjemmeside-vordingborg" class="city-chip">Vordingborg</a>
+  <a href="/hjemmeside-koege" class="city-chip">Køge</a>
   <a href="#contact" class="city-chip">Faxe</a>
   <a href="#contact" class="city-chip">Stevns</a>
   <a href="#contact" class="city-chip">Præstø</a>
   <a href="#contact" class="city-chip">Stege</a>
   <a href="#contact" class="city-chip">Haslev</a>
   <a href="#contact" class="city-chip">Ringsted</a>
-  <a href="#contact" class="city-chip">Slagelse</a>
+  <a href="/hjemmeside-slagelse" class="city-chip">Slagelse</a>
   <a href="#contact" class="city-chip">Sorø</a>
-  <a href="#contact" class="city-chip">Holbæk</a>
+  <a href="/hjemmeside-holbaek" class="city-chip">Holbæk</a>
   <a href="#contact" class="city-chip">Kalundborg</a>
   <a href="#contact" class="city-chip">Korsør</a>
   <a href="#contact" class="city-chip">Skælskør</a>
   <a href="#contact" class="city-chip">Nykøbing Sjælland</a>
-  <a href="#contact" class="city-chip">Roskilde</a>
+  <a href="/hjemmeside-roskilde" class="city-chip">Roskilde</a>
   <a href="#contact" class="city-chip">Greve</a>
   <a href="#contact" class="city-chip">Solrød</a>
   <a href="#contact" class="city-chip">Lejre</a>
@@ -1062,12 +1066,17 @@
       <a href="#process">Proces</a>
       <a href="#pricing">Priser</a>
       <a href="#contact">Kontakt</a>
+      <a href="/webdesign">Webdesign</a>
+      <a href="/hosting">Hosting</a>
       <a href="/blog/">Blog</a>
     </div>
   </div>
   <div class="footer-bottom">
-    <p>© 2026 Auster. All rights reserved.</p>
-    <a href="/privacy">Privacy Policy</a>
+    <p>© 2026 Auster. Alle rettigheder forbeholdes.</p>
+    <span style="display:flex;gap:1.25rem;flex-wrap:wrap;">
+      <a href="/privacy">Privatlivspolitik</a>
+      <a href="/handelsbetingelser">Handelsbetingelser</a>
+    </span>
   </div>
 </footer>
 
@@ -1092,7 +1101,7 @@
       if (!message) { form.querySelector('#contact-message').focus(); return; }
 
         btn.disabled = true;
-      btn.textContent = 'Sending…';
+      btn.textContent = 'Sender…';
 
       fetch('https://auster-mailer.sortland199.workers.dev/api/contact', {
         method: 'POST',
@@ -1105,14 +1114,14 @@
           success.style.display = 'block';
         } else {
           btn.disabled = false;
-          btn.textContent = 'Send Message';
-          alert('Something went wrong. Please email us directly at contact@austertech.dk');
+          btn.textContent = 'Send besked';
+          alert('Noget gik galt. Skriv venligst direkte til contact@austertech.dk');
         }
       })
       .catch(function () {
         btn.disabled = false;
-        btn.textContent = 'Send Message';
-        alert('Could not send. Please email us at contact@austertech.dk');
+        btn.textContent = 'Send besked';
+        alert('Beskeden kunne ikke sendes. Skriv venligst til contact@austertech.dk');
       });
     });
   })();

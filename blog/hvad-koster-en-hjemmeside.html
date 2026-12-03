@@ -149,6 +149,8 @@
     }
 
     .article-breadcrumb {
+      position: static; padding: 0; background: none; border: 0;
+      backdrop-filter: none; -webkit-backdrop-filter: none; z-index: auto;
       display: flex; align-items: center; gap: 0.5rem;
       justify-content: center;
       font-size: 0.78rem; color: var(--muted); margin-bottom: 1.5rem;
@@ -413,13 +415,13 @@
 
 <!-- NAV -->
 <nav aria-label="Primær navigation">
-  <a href="https://www.austertech.dk/" class="logo">Aust<span>er</span></a>
+  <a href="/" class="logo">Aust<span>er</span></a>
   <ul class="nav-links">
-    <li><a href="https://www.austertech.dk/#services">Ydelser</a></li>
-    <li><a href="https://www.austertech.dk/#pricing">Priser</a></li>
-    <li><a href="https://www.austertech.dk/#contact">Kontakt</a></li>
+    <li><a href="/#services">Ydelser</a></li>
+    <li><a href="/#pricing">Priser</a></li>
+    <li><a href="/#contact">Kontakt</a></li>
   </ul>
-  <a href="https://www.austertech.dk/#contact" class="nav-cta">Book en snak</a>
+  <a href="/#contact" class="nav-cta">Book en snak</a>
 </nav>
 
 <main id="main">
@@ -427,7 +429,7 @@
   <!-- Article header -->
   <div class="article-header">
     <nav class="article-breadcrumb" aria-label="Brødkrumme">
-      <a href="https://www.austertech.dk/">Hjem</a>
+      <a href="/">Hjem</a>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
       <a href="/blog/">Blog</a>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
@@ -579,7 +581,6 @@
             <li>Kontaktformular inkluderet</li>
             <li>1 års hosting inkluderet</li>
             <li>Leveret på 5–7 dage</li>
-            <li>Vedligeholdelse & support</li>
           </ul>
         </div>
         <div class="pros" style="background: rgba(91,138,255,0.07); border-color: rgba(91,138,255,0.2);">
@@ -615,7 +616,7 @@
     <div class="article-cta">
       <h2>Klar til en professionel hjemmeside?</h2>
       <p>Få et uforpligtende tilbud. Vi svarer inden for én arbejdsdag.</p>
-      <a href="https://www.austertech.dk/#contact" class="btn-primary">Få et gratis tilbud →</a>
+      <a href="/#contact" class="btn-primary">Få et gratis tilbud →</a>
     </div>
 
   </article>
@@ -625,16 +626,19 @@
 <!-- FOOTER -->
 <footer>
   <div class="footer-top">
-    <a href="https://www.austertech.dk/" class="footer-logo">Aust<span>er</span></a>
+    <a href="/" class="footer-logo">Aust<span>er</span></a>
     <div class="footer-links">
-      <a href="https://www.austertech.dk/#services">Ydelser</a>
-      <a href="https://www.austertech.dk/#pricing">Priser</a>
-      <a href="https://www.austertech.dk/#contact">Kontakt</a>
+      <a href="/#services">Ydelser</a>
+      <a href="/#pricing">Priser</a>
+      <a href="/#contact">Kontakt</a>
     </div>
   </div>
   <div class="footer-bottom">
-    <p>© 2026 Auster. All rights reserved.</p>
-    <a href="/privacy">Privacy Policy</a>
+    <p>© 2026 Auster. Alle rettigheder forbeholdes.</p>
+    <span style="display:flex;gap:1.25rem;flex-wrap:wrap;">
+      <a href="/privacy">Privatlivspolitik</a>
+      <a href="/handelsbetingelser">Handelsbetingelser</a>
+    </span>
   </div>
 </footer>
 
