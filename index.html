@@ -1,13 +1,51 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="da">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Auster</title>
-  <meta name="description" content="Auster builds fast, professional websites and provides reliable hosting for modern businesses." />
+  <title>Auster | Hjemmesider & Hosting til virksomheder på Sjælland</title>
+  <meta name="description" content="Auster bygger hurtige, professionelle hjemmesider og leverer pålidelig hosting til virksomheder på Sjælland. Få et website der virker — og holder." />
   <meta name="theme-color" content="#04060f" />
+  <link rel="canonical" href="https://www.austertech.dk/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.austertech.dk/" />
+  <meta property="og:title" content="Auster | Hjemmesider & Hosting til virksomheder på Sjælland" />
+  <meta property="og:description" content="Auster bygger hurtige, professionelle hjemmesider og leverer pålidelig hosting til virksomheder på Sjælland. Få et website der virker — og holder." />
+  <meta property="og:image" content="https://www.austertech.dk/og-image.png" />
+  <meta property="og:locale" content="da_DK" />
+  <meta property="og:site_name" content="Auster" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Auster | Hjemmesider & Hosting til virksomheder på Sjælland" />
+  <meta name="twitter:description" content="Auster bygger hurtige, professionelle hjemmesider og leverer pålidelig hosting til virksomheder i Danmark." />
+  <meta name="twitter:image" content="https://www.austertech.dk/og-image.png" />
+
+  <!-- Structured Data: LocalBusiness -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Auster",
+    "url": "https://www.austertech.dk",
+    "logo": "https://www.austertech.dk/logo/auster-logo.svg",
+    "email": "contact@austertech.dk",
+    "description": "Auster bygger hurtige, professionelle hjemmesider og leverer pålidelig hosting til virksomheder på Sjælland.",
+    "areaServed": {
+      "@type": "AdministrativeArea",
+      "name": "Sjælland"
+    },
+    "serviceType": ["Webdesign", "Webudvikling", "Hosting", "Webvedligeholdelse"],
+    "priceRange": "$$",
+    "sameAs": []
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.bunny.net" crossorigin />
-  <link href="https://fonts.bunny.net/css?family=inter:400,500,600|geist:600,700,800&display=swap" rel="stylesheet" />
+  <link rel="dns-prefetch" href="https://fonts.bunny.net" />
+  <link rel="preload" href="https://fonts.bunny.net/css?family=inter:400,500,600|geist:600,700,800&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link href="https://fonts.bunny.net/css?family=inter:400,500,600|geist:600,700,800&display=swap" rel="stylesheet" /></noscript>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -534,6 +572,42 @@
       text-align: center;
     }
 
+    /* ─── CITIES ────────────────────────────────────────────────────────────── */
+    .cities-section {
+      padding: 2.5rem 5% 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .cities-section .section-label { margin-bottom: 0.4rem; font-size: 0.7rem; }
+    .cities-section h2 { font-size: 1.1rem; margin-bottom: 0.4rem; }
+    .cities-section .section-sub { font-size: 0.8rem; margin-bottom: 1.25rem; color: var(--muted); max-width: 500px; }
+    .cities-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      justify-content: center;
+      max-width: 760px;
+    }
+    .city-chip {
+      background: var(--accent-dim);
+      border: 1px solid rgba(91,138,255,0.18);
+      color: var(--accent-bright);
+      border-radius: 999px;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .city-chip:hover {
+      background: rgba(91,138,255,0.2);
+      border-color: rgba(91,138,255,0.4);
+    }
+    a.city-chip { text-decoration: none; cursor: pointer; }
+
     /* ─── FOOTER ─────────────────────────────────────────────────────────────── */
     footer {
       background: rgba(4,6,15,0.8);
@@ -739,13 +813,13 @@
 <nav aria-label="Main navigation">
   <a href="#" class="logo">Aust<span>er</span></a>
   <ul>
-    <li><a href="#services">Services</a></li>
-    <li><a href="#process">Process</a></li>
-    <li><a href="#pricing">Pricing</a></li>
-    <li><a href="#contact">Contact</a></li>
+    <li><a href="#services">Ydelser</a></li>
+    <li><a href="#process">Proces</a></li>
+    <li><a href="#pricing">Priser</a></li>
+    <li><a href="#contact">Kontakt</a></li>
   </ul>
   <div class="nav-right">
-    <a href="#contact" class="nav-cta">Book a call</a>
+    <a href="#contact" class="nav-cta">Book en snak</a>
     <button class="hamburger" id="hamburger" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileNav">
       <span></span><span></span><span></span>
     </button>
@@ -754,11 +828,12 @@
 
 <!-- MOBILE NAV -->
 <div class="mobile-nav" id="mobileNav" role="dialog" aria-label="Navigation" aria-hidden="true">
-  <a href="#services" class="mobile-link">Services</a>
-  <a href="#process" class="mobile-link">Process</a>
-  <a href="#pricing" class="mobile-link">Pricing</a>
-  <a href="#contact" class="mobile-link">Contact</a>
-  <a href="#contact" class="mobile-nav-cta">Book a free call</a>
+  <a href="#services" class="mobile-link">Ydelser</a>
+  <a href="#process" class="mobile-link">Proces</a>
+  <a href="#pricing" class="mobile-link">Priser</a>
+  <a href="#contact" class="mobile-link">Kontakt</a>
+  <a href="/blog/" class="mobile-link">Blog</a>
+  <a href="#contact" class="mobile-nav-cta">Book en gratis snak</a>
 </div>
 
 <main id="main">
@@ -768,12 +843,11 @@
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="hero-glow-2" aria-hidden="true"></div>
   <div class="hero-content">
-    <div class="hero-tag">Vi snakker også dansk!</div>
-    <h1>Websites that work.<br /><span>Hosting that holds.</span></h1>
-    <p>We build fast, professional websites for businesses that mean business — and keep them running. Fixed prices, no surprises, no ticket queues.</p>
+    <h1>Hjemmesider der virker.<br /><span>Hosting der holder.</span></h1>
+    <p>Vi bygger hurtige, professionelle hjemmesider til virksomheder på Sjælland — og sørger for at de kører. Faste priser, ingen overraskelser.</p>
     <div class="hero-btns">
-      <a href="#contact" class="btn-primary">Book a free call</a>
-      <a href="#services" class="btn-secondary">See what we do</a>
+      <a href="#contact" class="btn-primary">Book en gratis snak</a>
+      <a href="#services" class="btn-secondary">Se hvad vi tilbyder</a>
     </div>
   </div>
 </section>
@@ -782,8 +856,8 @@
 <!-- SERVICES -->
 <section id="services">
   <div class="services-header reveal">
-    <div class="section-label">What we do</div>
-    <h2>Built for businesses that want results, not jargon</h2>
+    <div class="section-label">Hvad vi laver</div>
+    <h2>Bygget til virksomheder der vil have resultater, ikke snak</h2>
   </div>
   <div class="services-grid reveal-stagger">
     <div class="service-card card-gloss">
@@ -793,8 +867,8 @@
           <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
         </svg>
       </div>
-      <h3>Website Design & Build</h3>
-      <p>Clean, fast, mobile-first websites built to convert visitors into customers. We handle everything from design to launch.</p>
+      <h3>Webdesign & Udvikling</h3>
+      <p>Rene, hurtige, mobilvenlige hjemmesider bygget til at konvertere besøgende til kunder. Vi håndterer alt fra design til lancering.</p>
     </div>
     <div class="service-card card-gloss">
       <div class="service-icon">
@@ -802,8 +876,8 @@
           <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
         </svg>
       </div>
-      <h3>Reliable Hosting</h3>
-      <p>Solid servers and uptime monitoring. We aim to keep your site running smoothly.</p>
+      <h3>Pålidelig Hosting</h3>
+      <p>Stabile servere og oppetidsovervågning. Vi sørger for at din hjemmeside kører uden problemer.</p>
     </div>
     <div class="service-card card-gloss">
       <div class="service-icon">
@@ -811,8 +885,8 @@
           <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
         </svg>
       </div>
-      <h3>Maintenance & Support</h3>
-      <p>Updates, fixes, content changes, and technical help whenever you need it. No ticket queues, no runaround.</p>
+      <h3>Vedligeholdelse & Support</h3>
+      <p>Opdateringer, fejlrettelser, indholdsændringer og teknisk hjælp når du har brug for det. Ingen ventelistesystemer, ingen omveje.</p>
     </div>
   </div>
 </section>
@@ -821,30 +895,30 @@
 <!-- PROCESS -->
 <section id="process">
   <div class="process-header reveal">
-    <div class="section-label">How it works</div>
-    <h2>From first conversation to live site</h2>
-    <p class="section-sub">No long contracts or confusing proposals. Just a clear process that gets you online fast.</p>
+    <div class="section-label">Sådan gør vi</div>
+    <h2>Fra første snak til live hjemmeside</h2>
+    <p class="section-sub">Ingen lange kontrakter eller forvirrende tilbud. Bare en klar proces der får dig online hurtigt.</p>
   </div>
   <div class="process-steps reveal-stagger">
     <div class="step card-gloss">
-      <div class="step-num">Step 01</div>
-      <h3>Discovery Call</h3>
-      <p>We talk about your business, your goals, and what your website needs to do. 30 minutes, no pressure.</p>
+      <div class="step-num">Trin 01</div>
+      <h3>Første snak</h3>
+      <p>Vi taler om din virksomhed, dine mål og hvad din hjemmeside skal gøre. 30 minutter, ingen forpligtelse.</p>
     </div>
     <div class="step card-gloss">
-      <div class="step-num">Step 02</div>
-      <h3>Proposal</h3>
-      <p>You get a clear scope, timeline, and fixed price. No surprises, no hourly billing creep.</p>
+      <div class="step-num">Trin 02</div>
+      <h3>Tilbud</h3>
+      <p>Du får et klart scope, tidsplan og fast pris. Ingen overraskelser, ingen timeafregning der løber løbsk.</p>
     </div>
     <div class="step card-gloss">
-      <div class="step-num">Step 03</div>
-      <h3>Design & Build</h3>
-      <p>We design and build your site with regular check-ins. You stay in the loop without getting lost in the weeds.</p>
+      <div class="step-num">Trin 03</div>
+      <h3>Design & Udvikling</h3>
+      <p>Vi designer og bygger din side med løbende opdateringer. Du er med hele vejen uden at drukne i detaljer.</p>
     </div>
     <div class="step card-gloss">
-      <div class="step-num">Step 04</div>
-      <h3>Launch & Beyond</h3>
-      <p>We go live and stay with you. Hosting, updates, and support are handled by the same people who built it.</p>
+      <div class="step-num">Trin 04</div>
+      <h3>Lancering & Fremtiden</h3>
+      <p>Vi går live og bliver ved din side. Hosting, opdateringer og support håndteres af dem der byggede den.</p>
     </div>
   </div>
 </section>
@@ -852,9 +926,9 @@
 <!-- PRICING -->
 <section class="pricing-section" id="pricing">
   <div class="pricing-header reveal">
-    <div class="section-label">Pricing</div>
-    <h2>Transparent prices. No surprises.</h2>
-    <p class="section-sub">Every project is fixed price. You know the cost before we start — and it doesn't change.</p>
+    <div class="section-label">Priser</div>
+    <h2>Transparente priser. Ingen overraskelser.</h2>
+    <p class="section-sub">Alle projekter er fastpris. Du kender prisen inden vi går i gang — og den ændrer sig ikke.</p>
   </div>
   <div class="pricing-grid reveal-stagger" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); max-width: 800px;">
 
@@ -862,61 +936,61 @@
     <div class="pricing-card card-gloss featured">
       <div class="pricing-tier">Starter</div>
       <div class="pricing-price">1.499 <sub>DKK</sub></div>
-      <p class="pricing-desc">Everything a small business needs to get online fast — built properly from day one.</p>
+      <p class="pricing-desc">Alt hvad en lille virksomhed har brug for — bygget ordentligt fra dag ét.</p>
       <ul class="pricing-features">
-        <li>Single-page website</li>
-        <li>Custom design & brand colours</li>
-        <li>Mobile-first & fast loading</li>
-        <li>Contact form included</li>
-        <li>1 year hosting included</li>
-        <li>Delivered in 5–7 days</li>
+        <li>Enkeltsidet hjemmeside</li>
+        <li>Skræddersyet design & brandfarver</li>
+        <li>Mobilvenlig & hurtig</li>
+        <li>Kontaktformular inkluderet</li>
+        <li>1 års hosting inkluderet</li>
+        <li>Leveret på 5–7 dage</li>
       </ul>
-      <a href="#contact" class="pricing-cta">Get started</a>
+      <a href="#contact" class="pricing-cta">Kom i gang</a>
     </div>
 
     <!-- Custom -->
     <div class="pricing-card card-gloss">
       <div class="pricing-tier">Custom</div>
       <div class="pricing-price">Custom</div>
-      <p class="pricing-desc">Multi-page sites, e-commerce, booking systems, or anything more complex.</p>
+      <p class="pricing-desc">Flersidede sites, webshop, bookingsystem eller noget mere komplekst.</p>
       <ul class="pricing-features">
-        <li>Multi-page website</li>
-        <li>Webshop / e-commerce</li>
-        <li>Booking & reservation systems</li>
-        <li>SEO foundations included</li>
-        <li>Ongoing monthly retainer</li>
-        <li>Priority support</li>
+        <li>Flersidet hjemmeside</li>
+        <li>Webshop / e-handel</li>
+        <li>Booking- og reservationssystem</li>
+        <li>SEO-grundlag</li>
+        <li>Løbende månedlig aftale</li>
+        <li>Prioriteret support</li>
       </ul>
-      <a href="#contact" class="pricing-cta">Let's talk</a>
+      <a href="#contact" class="pricing-cta">Lad os snakke</a>
     </div>
 
   </div>
-  <p class="pricing-note reveal">All prices incl. VAT. Need something smaller or bigger? <a href="#contact" style="color:var(--accent-bright);">Just ask.</a></p>
+  <p class="pricing-note reveal">Alle priser inkl. moms. Har du brug for noget mindre eller større? <a href="#contact" style="color:var(--accent-bright);">Spørg bare.</a></p>
 </section>
 
 <!-- CTA / CONTACT -->
 <section class="cta-section reveal" id="contact">
   <div class="cta-glow" aria-hidden="true"></div>
   <div class="cta-inner">
-    <div class="section-label" style="justify-content:center;">Get started</div>
-    <h2>Ready to build something?</h2>
-    <p>Tell us about your business and what you need. We'll get back to you within one working day.</p>
+    <div class="section-label" style="justify-content:center;">Kom i gang</div>
+    <h2>Klar til at bygge noget?</h2>
+    <p>Fortæl os om din virksomhed og hvad du har brug for. Vi vender tilbage inden for én arbejdsdag.</p>
 
     <!-- TODO: set action to your server endpoint, e.g. action="/api/contact" -->
     <form class="contact-form" id="contactForm" action="/api/contact" method="POST" novalidate>
       <div class="form-group">
-        <label for="contact-name">Name</label>
+        <label for="contact-name">Navn</label>
         <input
           type="text"
           id="contact-name"
           name="name"
           autocomplete="name"
-          placeholder="Your name…"
+          placeholder="Dit navn…"
           required
         />
       </div>
       <div class="form-group">
-        <label for="contact-email">Email address</label>
+        <label for="contact-email">E-mailadresse</label>
         <input
           type="email"
           id="contact-email"
@@ -928,17 +1002,17 @@
         />
       </div>
       <div class="form-group">
-        <label for="contact-message">Message</label>
+        <label for="contact-message">Besked</label>
         <textarea
           id="contact-message"
           name="message"
-          placeholder="Tell us about your project…"
+          placeholder="Fortæl os om dit projekt…"
           required
         ></textarea>
       </div>
-      <button type="submit" class="form-submit">Send Message</button>
+      <button type="submit" class="form-submit">Send besked</button>
       <div class="form-success" id="formSuccess" role="alert" aria-live="polite">
-        ✓ &nbsp;Thanks! We'll be in touch within one working day.
+        ✓ &nbsp;Tak! Vi vender tilbage inden for én arbejdsdag.
       </div>
     </form>
   </div>
@@ -946,15 +1020,49 @@
 
 </main>
 
+<!-- CITIES -->
+<section class="cities-section" id="omraade">
+  <div class="section-label">Serviceområde</div>
+  <h2>Vi dækker hele Sydsjælland</h2>
+  <p class="section-sub">Vi hjælper virksomheder i hele området.</p>
+  <div class="cities-grid">
+    <a href="#contact" class="city-chip">Næstved</a>
+  <a href="#contact" class="city-chip">Vordingborg</a>
+  <a href="#contact" class="city-chip">Køge</a>
+  <a href="#contact" class="city-chip">Faxe</a>
+  <a href="#contact" class="city-chip">Stevns</a>
+  <a href="#contact" class="city-chip">Præstø</a>
+  <a href="#contact" class="city-chip">Stege</a>
+  <a href="#contact" class="city-chip">Haslev</a>
+  <a href="#contact" class="city-chip">Ringsted</a>
+  <a href="#contact" class="city-chip">Slagelse</a>
+  <a href="#contact" class="city-chip">Sorø</a>
+  <a href="#contact" class="city-chip">Holbæk</a>
+  <a href="#contact" class="city-chip">Kalundborg</a>
+  <a href="#contact" class="city-chip">Korsør</a>
+  <a href="#contact" class="city-chip">Skælskør</a>
+  <a href="#contact" class="city-chip">Nykøbing Sjælland</a>
+  <a href="#contact" class="city-chip">Roskilde</a>
+  <a href="#contact" class="city-chip">Greve</a>
+  <a href="#contact" class="city-chip">Solrød</a>
+  <a href="#contact" class="city-chip">Lejre</a>
+  <a href="#contact" class="city-chip">Odsherred</a>
+  <a href="#contact" class="city-chip">Guldborgsund</a>
+  <a href="#contact" class="city-chip">Lolland</a>
+  <a href="#contact" class="city-chip">Møn</a>
+  </div>
+</section>
+
 <!-- FOOTER -->
 <footer>
   <div class="footer-top">
     <a href="#" class="footer-logo">Aust<span>er</span></a>
     <div class="footer-links">
-      <a href="#services">Services</a>
-      <a href="#process">Process</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#contact">Contact</a>
+      <a href="#services">Ydelser</a>
+      <a href="#process">Proces</a>
+      <a href="#pricing">Priser</a>
+      <a href="#contact">Kontakt</a>
+      <a href="/blog/">Blog</a>
     </div>
   </div>
   <div class="footer-bottom">
