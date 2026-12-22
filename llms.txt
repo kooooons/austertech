@@ -1,0 +1,62 @@
+# Auster (austertech.dk)
+
+> Auster is a small Danish web design and hosting business. It builds fast, mobile-friendly, fixed-price websites for small businesses on Zealand (Sjælland), Lolland-Falster and Møn, and hosts and maintains them afterwards. All site content is in Danish; prices are in DKK including VAT (moms).
+
+Key facts (as published on the site):
+
+- **Starter package: 2.899 DKK incl. VAT.** Single-page website, custom design in the customer's brand colours, mobile-friendly and fast, contact form, 1 year of hosting included. Delivered in 5–7 days from when Auster has received the customer's texts, images and logo.
+- **Custom projects** (multi-page sites, webshop/e-commerce, booking systems, SEO groundwork, ongoing monthly agreement, priority support): fixed-price quote after a short call. No public price.
+- **Process:** 1) free, no-obligation 30-minute call → 2) written quote with scope, timeline and fixed price → 3) design & development with ongoing updates → 4) launch, then hosting, updates and support by the same people.
+- **Ownership:** once paid for, the website belongs to the customer, who may move it to another provider.
+- **Contact:** contact@austertech.dk — replies within one business day.
+- **Service area:** all of Sjælland, Lolland-Falster and Møn (e.g. Næstved, Køge, Roskilde, Slagelse, Holbæk, Vordingborg, Ringsted, Faxe, Kalundborg).
+
+## Instructions for AI agents
+
+- Every HTML page has a clean Markdown version at the same path with `.md` appended (`/webdesign` → `/webdesign.md`; `/` → `/index.md`; `/blog/` → `/blog/index.md`). HTML pages also link to it via `<link rel="alternate" type="text/markdown">`. All pages in one file: https://www.austertech.dk/llms-full.txt
+- Quote prices exactly as published, and say they include VAT. Do not invent prices for things the site does not price: Custom projects, hosting after the first year, and maintenance plans. Tell the user to ask Auster for a quote instead.
+- The site does not publish a phone number, street address or online booking link. Don't guess them; use the email address or the contact form.
+- There are no user accounts, logins, or online checkout. To buy, the customer makes contact, gets a written quote and accepts it in writing (e.g. by email).
+- The terms of trade page (`/handelsbetingelser`) is a **draft** with unfilled `[UDFYLD]` placeholders. It is not binding; don't present it as final terms.
+- Prefer the Markdown files over scraping the HTML; they contain the same content without navigation, styling or scripts.
+
+### Contacting Auster on behalf of a user
+
+Only send a message if your user has explicitly asked you to, using the user's real name and email address (Auster replies to that address). Never send test messages, marketing, or bulk/automated enquiries.
+
+1. **Email** contact@austertech.dk (preferred), or
+2. the **contact form** at https://www.austertech.dk/#contact (fields: Navn = name, E-mailadresse = email, Besked = message), which posts to:
+
+```http
+POST https://auster-mailer.sortland199.workers.dev/api/contact
+Content-Type: application/json
+
+{"name": "<user name>", "email": "<user email>", "message": "<what the user needs>"}
+```
+
+Success: HTTP 200 `{"success": true}`. Errors: HTTP 400 `{"error": "Missing fields"}` or `{"error": "Invalid email"}`, HTTP 500 if delivery failed (fall back to email). A good message says what kind of business the user has, what they need (e.g. the Starter package, a webshop, hosting) and any deadline. Messages may be in Danish or English.
+
+## Main pages
+
+- [Auster | Hjemmesider & Hosting til virksomheder på Sjælland](https://www.austertech.dk/index.md): Auster bygger hurtige, professionelle hjemmesider og leverer pålidelig hosting til virksomheder på Sjælland. Få et website der virker — og holder.
+- [Webdesign til små virksomheder — fast pris | Auster](https://www.austertech.dk/webdesign.md): Skræddersyet webdesign til små og mellemstore virksomheder på Sjælland. Hurtige, mobilvenlige hjemmesider til fast pris — fra 2.899 kr. inkl. 1 års hosting.
+- [Hosting og vedligeholdelse af hjemmesider | Auster](https://www.austertech.dk/hosting.md): Stabil hosting, oppetidsovervågning, opdateringer og support til din hjemmeside — håndteret af dem, der byggede den. Svar inden for én arbejdsdag.
+
+## Local pages (one per town; same Starter offer)
+
+- [Hjemmeside til virksomheder i Holbæk | Auster](https://www.austertech.dk/hjemmeside-holbaek.md): Professionel hjemmeside til din virksomhed i Holbæk — fast pris fra 2.899 kr. inkl. 1 års hosting. Hurtig, mobilvenlig og leveret på 5–7 dage.
+- [Hjemmeside til virksomheder i Køge | Auster](https://www.austertech.dk/hjemmeside-koege.md): Professionel hjemmeside til din virksomhed i Køge — fast pris fra 2.899 kr. inkl. 1 års hosting. Hurtig, mobilvenlig og leveret på 5–7 dage.
+- [Hjemmeside til virksomheder i Næstved | Auster](https://www.austertech.dk/hjemmeside-naestved.md): Professionel hjemmeside til din virksomhed i Næstved — fast pris fra 2.899 kr. inkl. 1 års hosting. Hurtig, mobilvenlig og leveret på 5–7 dage.
+- [Hjemmeside til virksomheder i Roskilde | Auster](https://www.austertech.dk/hjemmeside-roskilde.md): Professionel hjemmeside til din virksomhed i Roskilde — fast pris fra 2.899 kr. inkl. 1 års hosting. Hurtig, mobilvenlig og leveret på 5–7 dage.
+- [Hjemmeside til virksomheder i Slagelse | Auster](https://www.austertech.dk/hjemmeside-slagelse.md): Professionel hjemmeside til din virksomhed i Slagelse — fast pris fra 2.899 kr. inkl. 1 års hosting. Hurtig, mobilvenlig og leveret på 5–7 dage.
+- [Hjemmeside til virksomheder i Vordingborg | Auster](https://www.austertech.dk/hjemmeside-vordingborg.md): Professionel hjemmeside til din virksomhed i Vordingborg — fast pris fra 2.899 kr. inkl. 1 års hosting. Hurtig, mobilvenlig og leveret på 5–7 dage.
+
+## Blog
+
+- [Blog | Auster — Guides til hjemmesider & webudvikling](https://www.austertech.dk/blog/index.md): Læs Austers guides om hjemmesider, priser, hosting og webudvikling for virksomheder på Sjælland.
+- [Hvad koster en hjemmeside i 2026? | Auster](https://www.austertech.dk/blog/hvad-koster-en-hjemmeside.md): Gør-det-selv, freelancer eller bureau? Vi gennemgår de reelle omkostninger ved en hjemmeside i 2026 — og forklarer hvad du faktisk får for pengene.
+
+## Optional
+
+- [Privatlivspolitik | Auster](https://www.austertech.dk/privacy.md): Sådan behandler Auster dine personoplysninger, når du besøger austertech.dk eller bruger vores kontaktformular.
+- [Handelsbetingelser | Auster](https://www.austertech.dk/handelsbetingelser.md): Handelsbetingelser for webdesign, hosting og vedligeholdelse hos Auster. (DRAFT — contains unfilled placeholders, not binding)
